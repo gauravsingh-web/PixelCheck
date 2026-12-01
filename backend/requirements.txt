@@ -1,0 +1,15 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+pillow>=11.0.0
+numpy>=2.0.0
+httpx>=0.28.0
+slowapi>=0.1.9
+realitydefender>=0.1.14
+torch>=2.5.0
+transformers>=4.48.0
+safetensors>=0.4.5
+pytest>=8.3.0
