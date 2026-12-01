@@ -9,7 +9,3 @@ numpy>=2.0.0
 httpx>=0.28.0
 slowapi>=0.1.9
 realitydefender>=0.1.14
-torch>=2.5.0
-transformers>=4.48.0
-safetensors>=0.4.5
-pytest>=8.3.0

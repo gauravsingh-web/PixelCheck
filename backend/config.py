@@ -21,19 +21,22 @@ class Settings(BaseSettings):
     )
 
     frontend_origin: str = Field(
-        default="http://localhost:3000",
+        default="http://localhost:3000,https://pixel-check-smoky.vercel.app",
         validation_alias="FRONTEND_ORIGIN",
     )
     local_model_id: str = Field(
-        default="prithivMLmods/deepfake-detector-model-v1",
+        default="",
         validation_alias="LOCAL_MODEL_ID",
     )
     enable_local_model: bool = Field(
-        default=True,
+        default=False,
         validation_alias="ENABLE_LOCAL_MODEL",
     )
     hf_api_token: str = Field(default="", validation_alias="HF_API_TOKEN")
-    hf_api_model_id: str = Field(default="", validation_alias="HF_API_MODEL_ID")
+    hf_api_model_id: str = Field(
+        default="prithivMLmods/deepfake-detector-model-v1",
+        validation_alias="HF_API_MODEL_ID",
+    )
     reality_defender_api_key: str = Field(
         default="",
         validation_alias="REALITY_DEFENDER_API_KEY",
@@ -55,7 +58,7 @@ class Settings(BaseSettings):
         validation_alias="EXTERNAL_API_SCORE_PATH",
     )
     provider_weights: str = Field(
-        default="reality_defender:0.6,local:0.2,forensics:0.08,external:0.12",
+        default="reality_defender:0.6,forensics:0.2,external:0.2",
         validation_alias="PROVIDER_WEIGHTS",
     )
 

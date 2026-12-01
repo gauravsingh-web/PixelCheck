@@ -136,3 +136,23 @@ def test_rate_limiting_returns_friendly_429():
         assert third.status_code == 429
         assert third.json()["code"] == "RATE_LIMITED"
 
+
+def test_cors_allows_vercel_and_localhost_origins():
+    settings = Settings(enable_local_model=False, frontend_origin="https://custom.example.com")
+    app = create_app(settings=settings, providers=[MockLocalProvider(0.25)])
+    with TestClient(app) as client:
+        for origin in (
+            "https://pixel-check-smoky.vercel.app",
+            "http://localhost:3000",
+            "https://custom.example.com",
+        ):
+            res = client.options(
+                "/api/detect",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                },
+            )
+            assert res.status_code == 200
+            assert res.headers.get("access-control-allow-origin") == origin
+

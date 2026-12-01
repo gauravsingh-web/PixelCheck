@@ -6,8 +6,7 @@ from typing import Any
 import httpx
 from PIL import Image
 
-from providers.base import DetectorProvider, ProviderResult, ProviderSignal
-from providers.local_model import extract_ai_probability
+from providers.base import DetectorProvider, ProviderResult, ProviderSignal, extract_ai_probability
 
 
 def _extract_by_path(payload: Any, path: str) -> Any:

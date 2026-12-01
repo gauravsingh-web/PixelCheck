@@ -14,9 +14,9 @@ An honest, editorial-style image authenticity screening tool. Users upload a JPG
 │   ├── providers/
 │   │   ├── base.py              # Abstract DetectorProvider & ProviderResult
 │   │   ├── reality_defender.py  # Reality Defender SDK detector
-│   │   ├── local_model.py       # Hugging Face vision classifier
 │   │   ├── metadata_forensics.py  # Pillow/NumPy EXIF, ELA, noise checks
-│   │   └── external_api.py      # Generic HTTP, Hugging Face API, Sightengine
+│   │   ├── external_api.py      # Generic HTTP, Hugging Face API, Sightengine
+│   │   └── local_model.py       # Lightweight disabled stub (no PyTorch)
 │   ├── tests/                # pytest unit & API tests
 │   ├── config.py             # Typed environment settings
 │   ├── ensemble.py           # Concurrent provider runner & weighted scoring
@@ -62,7 +62,7 @@ uvicorn main:app --reload
 ```
 
 The API runs at `http://localhost:8000` (health check: `http://localhost:8000/api/health`).
-On first startup with `ENABLE_LOCAL_MODEL=true`, the default Hugging Face model (`prithivMLmods/deepfake-detector-model-v1`, ~354 MB) is downloaded and cached locally.
+All image screening runs using lightweight API providers (`RealityDefenderProvider`, `ExternalApiProvider`) and Pillow/NumPy forensics so it fits comfortably within Render's Free tier (512 MB RAM).
 
 ### 2. Start the frontend
 
@@ -127,7 +127,7 @@ class CustomOnnxProvider(DetectorProvider):
 ```python
 def build_providers(settings: Settings) -> list[DetectorProvider]:
     return [
-        LocalModelProvider(...),
+        RealityDefenderProvider(...),
         MetadataForensicsProvider(),
         ExternalApiProvider(...),
         CustomOnnxProvider(enabled=True),
@@ -137,7 +137,7 @@ def build_providers(settings: Settings) -> list[DetectorProvider]:
 3. **Assign its weight** in `backend/.env` using `PROVIDER_WEIGHTS`:
 
 ```env
-PROVIDER_WEIGHTS=local:0.45,forensics:0.15,external:0.20,custom_onnx:0.20
+PROVIDER_WEIGHTS=reality_defender:0.50,forensics:0.15,external:0.15,custom_onnx:0.20
 ```
 
 4. **Test it**: `EnsembleEngine` automatically runs your new provider concurrently with the existing ones, enforces the 20-second timeout, and folds its `signals` into the `"Why we think this"` list.

@@ -17,7 +17,6 @@ from image_utils import ImageValidationError, validate_and_inspect_image
 from providers import (
     DetectorProvider,
     ExternalApiProvider,
-    LocalModelProvider,
     MetadataForensicsProvider,
     RealityDefenderProvider,
 )
@@ -34,10 +33,6 @@ def build_providers(settings: Settings) -> list[DetectorProvider]:
     reality_defender_provider = RealityDefenderProvider(
         api_key=settings.reality_defender_api_key,
     )
-    local_provider = LocalModelProvider(
-        model_id=settings.local_model_id,
-        enabled=settings.enable_local_model,
-    )
     forensics_provider = MetadataForensicsProvider()
     external_provider = ExternalApiProvider(
         external_api_url=settings.external_api_url,
@@ -46,11 +41,11 @@ def build_providers(settings: Settings) -> list[DetectorProvider]:
         external_api_auth_prefix=settings.external_api_auth_prefix,
         external_api_score_path=settings.external_api_score_path,
         hf_api_token=settings.hf_api_token,
-        hf_model_id=settings.hf_api_model_id or settings.local_model_id,
+        hf_model_id=settings.hf_api_model_id or "prithivMLmods/deepfake-detector-model-v1",
         sightengine_user=settings.sightengine_user,
         sightengine_secret=settings.sightengine_secret,
     )
-    return [reality_defender_provider, local_provider, forensics_provider, external_provider]
+    return [reality_defender_provider, forensics_provider, external_provider]
 
 
 def create_app(
@@ -85,9 +80,18 @@ def create_app(
     app.state.providers = active_providers
     app.state.engine = engine
 
+    cors_origins = list(
+        dict.fromkeys(
+            [
+                *cfg.allowed_origins,
+                "https://pixel-check-smoky.vercel.app",
+                "http://localhost:3000",
+            ]
+        )
+    )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=cfg.allowed_origins,
+        allow_origins=cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["*"],

@@ -5,7 +5,10 @@ export const MAX_FILE_SIZE_BYTES = BRAND.maxFileSizeMb * 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const ALLOWED_EXTENSIONS = /\.(jpe?g|png|webp)$/i;
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:8000").replace(
+  /\/+$/,
+  ""
+);
 
 export class FriendlyApiError extends Error {
   constructor(message: string, public readonly code: string = "UNKNOWN") {
@@ -118,7 +121,7 @@ export async function detectImage(
   const timeoutId = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, 35_000);
+  }, 65_000);
 
   const forwardAbort = () => controller.abort();
   if (externalSignal) {

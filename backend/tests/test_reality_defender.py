@@ -141,9 +141,8 @@ def test_reality_defender_handles_timeout_unauthorized_and_invalid_file():
 def test_ensemble_rebalanced_weights_and_graceful_fallback():
     assert DEFAULT_WEIGHTS == {
         "reality_defender": 0.6,
-        "local": 0.2,
-        "forensics": 0.08,
-        "external": 0.12,
+        "forensics": 0.2,
+        "external": 0.2,
     }
 
     class StubLocal(DetectorProvider):

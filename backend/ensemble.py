@@ -16,9 +16,8 @@ from schemas import (
 
 DEFAULT_WEIGHTS: dict[str, float] = {
     "reality_defender": 0.6,
-    "local": 0.2,
-    "forensics": 0.08,
-    "external": 0.12,
+    "forensics": 0.2,
+    "external": 0.2,
 }
 
 
@@ -27,7 +26,7 @@ class EnsembleUnavailableError(Exception):
 
 
 def parse_provider_weights(raw: str) -> dict[str, float]:
-    """Parse PROVIDER_WEIGHTS formatted as 'reality_defender:0.6,local:0.2,forensics:0.08,external:0.12'."""
+    """Parse PROVIDER_WEIGHTS formatted as 'reality_defender:0.6,forensics:0.2,external:0.2'."""
     weights: dict[str, float] = {}
     for entry in raw.split(","):
         item = entry.strip()
